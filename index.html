@@ -316,7 +316,22 @@ footer {
   font-size: 13px;
   margin-top: 55px;
 }
+.gallery {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 15px 5px;
+  scroll-snap-type: x mandatory;
+}
 
+.gallery img {
+  flex: 0 0 75%;
+  width: 75%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  scroll-snap-align: center;
+}
 </style>
 </head>
 
