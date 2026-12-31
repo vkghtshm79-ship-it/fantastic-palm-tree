@@ -10,7 +10,25 @@
 * {
   box-sizing: border-box;
 }
+<div id="music-player">
+  <iframe
+    src="https://www.youtube.com/embed/fGFB29lQ-Vs?autoplay=1&loop=1&playlist=fGFB29lQ-Vs"
+    allow="autoplay; encrypted-media"
+    title="Our song">
+  </iframe>
+</div>
 
+<style>
+#music-player iframe {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  opacity: 0.01;
+  pointer-events: none;
+  bottom: 0;
+  right: 0;
+}
+</style>
 body {
   margin: 0;
   min-height: 100vh;
