@@ -7,7 +7,9 @@
 <title>Our 2027 ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -16,8 +18,8 @@ body {
   color: #f4e8d7;
   text-align: center;
   background:
-    radial-gradient(ellipse at top, #30202b 0%, transparent 55%),
-    linear-gradient(150deg, #09090c, #171016, #0c0b10);
+    radial-gradient(ellipse at top, #4b1018 0%, transparent 55%),
+    linear-gradient(150deg, #080506, #26070c, #100407);
   overflow-x: hidden;
 }
 
@@ -26,12 +28,12 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: .35;
+  opacity: .4;
   background-image:
     radial-gradient(#e9d8b6 1px, transparent 1px),
     radial-gradient(#fff 1px, transparent 1px);
   background-size: 85px 85px, 145px 145px;
-  animation: sparkle 6s linear infinite;
+  animation: sparkle 7s linear infinite;
 }
 
 @keyframes sparkle {
@@ -50,7 +52,7 @@ h1 {
   color: #e9d6ae;
   font-size: clamp(65px, 18vw, 110px);
   margin: 15px 0 0;
-  text-shadow: 0 0 18px #c7a66c88;
+  text-shadow: 0 0 18px #c7a66c88, 0 0 35px #8c6b54;
 }
 
 h2 {
@@ -86,7 +88,7 @@ h2 {
 /* ENVELOPE */
 
 .envelope-area {
-  margin: 45px auto 70px;
+  margin: 45px auto 75px;
   perspective: 900px;
 }
 
@@ -162,7 +164,7 @@ h2 {
   margin-top: 18px;
 }
 
-/* FILM PHOTOS */
+/* CINEMATIC FILM GALLERY */
 
 .gallery {
   display: flex;
@@ -176,22 +178,23 @@ h2 {
 }
 
 .polaroid {
-  flex: 0 0 82%;
-  max-width: 350px;
-  background: #eee6d9;
-  border-radius: 2px;
-  padding: 12px 10px 17px;
+  flex: 0 0 85%;
+  max-width: 370px;
+  background: #171519;
+  border: 1px solid #a78b62;
+  border-radius: 3px;
+  padding: 12px 10px;
   box-shadow: 0 8px 25px #0009;
   scroll-snap-align: center;
 }
 
 .film-holes {
-  color: #272329;
-  font-size: 10px;
+  color: #e8d5b3;
+  font-size: 11px;
   letter-spacing: 5px;
   overflow: hidden;
   white-space: nowrap;
-  padding: 2px;
+  padding: 4px 0;
 }
 
 .polaroid img {
@@ -203,9 +206,15 @@ h2 {
 }
 
 .polaroid p {
-  color: #51413b;
+  color: #e8d5b3;
   font-size: 13px;
-  margin: 10px 0 0;
+  margin: 12px 0;
+  letter-spacing: 1px;
+}
+
+.gallery-hint {
+  color: #b9a995;
+  font-size: 12px;
 }
 
 /* QUESTION */
@@ -234,11 +243,14 @@ button {
   transition: .3s;
 }
 
-button:hover { transform: scale(1.05); }
+button:hover {
+  transform: scale(1.05);
+}
 
 .yes {
   background: linear-gradient(135deg, #ead6a9, #b99a68);
   color: #21191b;
+  box-shadow: 0 0 18px #c7a66c44;
 }
 
 .think {
@@ -257,13 +269,23 @@ button:hover { transform: scale(1.05); }
   animation: appear .7s ease;
 }
 
-.result h2 { margin-top: 5px; }
+.result h2 {
+  margin-top: 5px;
+}
 
-.result p { line-height: 1.8; }
+.result p {
+  line-height: 1.8;
+}
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .heart {
@@ -291,6 +313,7 @@ footer {
 </head>
 
 <body>
+
 <div class="stars"></div>
 
 <main>
@@ -304,93 +327,136 @@ footer {
   </div>
 
   <h2>💌 A little letter for you</h2>
-  <p class="section-text">There's something I want you to read...</p>
+
+  <p class="section-text">
+    There's something I want you to read...
+  </p>
 
   <div class="envelope-area">
+
     <div class="envelope" id="envelope" onclick="openLetter()">
+
       <div class="letter">
         thank u for being my proton for this year , ure my one , my man ou kol shy f hyety raby me yehremnich menk ou me yehremnych mn lfarha maak , nhebk barshaa ou klmt nhebk shwaya alik aslnnn ou mdemni endy ensen kifek dima yheb yfarhnybch tb9a dima fi ayounyy y ayounyy . Inshallah kol aam ou entt anjaah ou as3ad ensen f denyaa❤️❤️❤️
       </div>
+
     </div>
-    <p class="open-hint">Tap the envelope to open it ✨</p>
+
+    <p class="open-hint">
+      Tap the envelope to open it ✨
+    </p>
+
   </div>
 
   <h2>🎞️ Little memories</h2>
-  <p class="section-text">Four little moments, a thousand memories.</p>
+
+  <p class="section-text">
+    Four little moments, a thousand memories.
+  </p>
 
   <div class="gallery">
 
     <div class="polaroid">
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
-      <img src="memory1.jpg" alt="Memory 1">
+      <img src="IMG_1460.jpeg" alt="Memory 1">
       <p>Memory no. 1 ❤️</p>
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
     </div>
 
     <div class="polaroid">
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
-      <img src="memory2.jpg" alt="Memory 2">
+      <img src="IMG_2547_Original.jpeg" alt="Memory 2">
       <p>Memory no. 2 ✨</p>
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
     </div>
 
     <div class="polaroid">
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
-      <img src="memory3.jpg" alt="Memory 3">
+      <img src="IMG_4173.jpeg" alt="Memory 3">
       <p>Memory no. 3 🤍</p>
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
     </div>
 
     <div class="polaroid">
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
-      <img src="memory4.jpg" alt="Memory 4">
+      <img src="IMG_4183.jpeg" alt="Memory 4">
       <p>Memory no. 4 🥹</p>
       <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
     </div>
 
   </div>
 
-  <div class="question">
-    <p class="subtitle">ONE LAST QUESTION...</p>
-    <h2>Will u be my proton for the 2nd year? ❤️</h2>
+  <p class="gallery-hint">
+    ← Swipe to see all our memories →
+  </p>
 
-    <button class="yes" onclick="sayYes()">YES ❤️</button>
-    <button class="think" onclick="sayThink()">N5AMEM SHWAYA 🤨</button>
+  <div class="question">
+
+    <p class="subtitle">ONE LAST QUESTION...</p>
+
+    <h2>
+      Will u be my proton for the 2nd year? ❤️
+    </h2>
+
+    <button class="yes" onclick="sayYes()">
+      YES ❤️
+    </button>
+
+    <button class="think" onclick="sayThink()">
+      N5AMEM SHWAYA 🤨
+    </button>
+
   </div>
 
   <div class="result" id="yesResult">
+
     <h2>YAAAAAY! ❤️🥹</h2>
+
     <p>
       I knew you'd choose us! 😂❤️<br>
       Here's to our second year together.<br>
       More memories, more laughs, and more happiness! ✨
     </p>
+
   </div>
 
   <div class="result" id="thinkResult">
+
     <h2>NO NO NOOO! 😭😂</h2>
+
     <p>
       Enti win bech temchi? 😂<br>
       Ma3neha enti mine, w ena mine... win bech تهرب مني؟ 😭❤️<br>
       I'm asking for another year, not a lifetime contract 😂
     </p>
 
-    <button class="yes" onclick="sayYes()">OKAY OKAY, I'M IN ❤️</button>
-    <button class="think" onclick="sayThinkAgain()">LET ME THINK AGAIN 🤨</button>
+    <button class="yes" onclick="sayYes()">
+      OKAY OKAY, I'M IN ❤️
+    </button>
+
+    <button class="think" onclick="sayThinkAgain()">
+      LET ME THINK AGAIN 🤨
+    </button>
+
   </div>
 
-  <footer>Made with love, just for our little story. ❤️</footer>
+  <footer>
+    Made with love, just for our little story. ❤️
+  </footer>
 
 </main>
 
 <script>
+
 function openLetter() {
   document.getElementById("envelope").classList.toggle("open");
 }
 
 function updateCountdown() {
+
   const target = new Date("2027-01-01T00:00:00+01:00").getTime();
   const distance = target - Date.now();
+
   const box = document.getElementById("countdown");
 
   if (distance <= 0) {
@@ -404,8 +470,10 @@ function updateCountdown() {
   const seconds = Math.floor((distance % 60000) / 1000);
 
   box.innerHTML =
-    days + " days · " + hours + " hours · " +
-    minutes + " minutes · " + seconds + " seconds";
+    days + " days · " +
+    hours + " hours · " +
+    minutes + " minutes · " +
+    seconds + " seconds";
 }
 
 setInterval(updateCountdown, 1000);
@@ -417,43 +485,73 @@ function hideResults() {
 }
 
 function sayYes() {
+
   hideResults();
+
   document.getElementById("yesResult").style.display = "block";
+
   makeHearts();
+
   document.getElementById("yesResult").scrollIntoView({
-    behavior: "smooth", block: "center"
+    behavior: "smooth",
+    block: "center"
   });
+
 }
 
 function sayThink() {
+
   hideResults();
+
   document.getElementById("thinkResult").style.display = "block";
+
   document.getElementById("thinkResult").scrollIntoView({
-    behavior: "smooth", block: "center"
+    behavior: "smooth",
+    block: "center"
   });
+
 }
 
 function sayThinkAgain() {
+
   document.getElementById("thinkResult").style.display = "none";
+
   document.querySelector(".question").scrollIntoView({
-    behavior: "smooth", block: "center"
+    behavior: "smooth",
+    block: "center"
   });
+
 }
 
 function makeHearts() {
+
   for (let i = 0; i < 25; i++) {
+
     const heart = document.createElement("div");
+
     heart.className = "heart";
-    heart.innerHTML = ["❤️", "💗", "✨", "💕"][Math.floor(Math.random() * 4)];
+
+    heart.innerHTML = ["❤️", "💗", "✨", "💕"][
+      Math.floor(Math.random() * 4)
+    ];
+
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
-    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+      (3 + Math.random() * 3) + "s";
+
     document.body.appendChild(heart);
+
     setTimeout(() => heart.remove(), 6000);
+
   }
+
 }
+
 </script>
 
 </body>
 </html>
-
