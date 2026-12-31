@@ -1,1 +1,459 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 2027 ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #f4e8d7;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #30202b 0%, transparent 55%),
+    linear-gradient(150deg, #09090c, #171016, #0c0b10);
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .35;
+  background-image:
+    radial-gradient(#e9d8b6 1px, transparent 1px),
+    radial-gradient(#fff 1px, transparent 1px);
+  background-size: 85px 85px, 145px 145px;
+  animation: sparkle 6s linear infinite;
+}
+
+@keyframes sparkle {
+  to { transform: translateY(-35px); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  margin: auto;
+  padding: 35px 18px 60px;
+}
+
+h1 {
+  color: #e9d6ae;
+  font-size: clamp(65px, 18vw, 110px);
+  margin: 15px 0 0;
+  text-shadow: 0 0 18px #c7a66c88;
+}
+
+h2 {
+  color: #e8d5b3;
+  letter-spacing: 1px;
+  margin-top: 55px;
+}
+
+.subtitle {
+  color: #c9b99e;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.section-text {
+  color: #d8c9bd;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.countdown {
+  margin: 25px auto;
+  padding: 16px;
+  border: 1px solid #a78b62;
+  border-radius: 18px;
+  background: #100e12;
+  max-width: 420px;
+  color: #e8d5ae;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  margin: 45px auto 70px;
+  perspective: 900px;
+}
+
+.envelope {
+  position: relative;
+  width: min(290px, 85vw);
+  height: 185px;
+  margin: auto;
+  background: #eee4d5;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 12px 35px #0009;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d8c8b5;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 5;
+}
+
+.envelope::after {
+  content: "❤️";
+  position: absolute;
+  top: 65px;
+  left: 0;
+  right: 0;
+  font-size: 38px;
+  z-index: 6;
+  transition: opacity .3s;
+}
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  width: 90%;
+  bottom: 8px;
+  height: 165px;
+  overflow-y: auto;
+  background: #f4ecdf;
+  color: #34272a;
+  padding: 15px;
+  font-size: 14px;
+  line-height: 1.7;
+  border-radius: 5px;
+  opacity: 0;
+  transform: translateY(0);
+  transition: transform .8s ease, opacity .5s ease;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open::after {
+  opacity: 0;
+}
+
+.envelope.open .letter {
+  opacity: 1;
+  z-index: 4;
+  transform: translateY(-125px);
+}
+
+.open-hint {
+  color: #cdbb9b;
+  margin-top: 18px;
+}
+
+/* FILM PHOTOS */
+
+.gallery {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 20px 10px;
+  margin: 25px -5px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #a78b62 transparent;
+}
+
+.polaroid {
+  flex: 0 0 82%;
+  max-width: 350px;
+  background: #eee6d9;
+  border-radius: 2px;
+  padding: 12px 10px 17px;
+  box-shadow: 0 8px 25px #0009;
+  scroll-snap-align: center;
+}
+
+.film-holes {
+  color: #272329;
+  font-size: 10px;
+  letter-spacing: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 2px;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #b6a58e;
+}
+
+.polaroid p {
+  color: #51413b;
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+/* QUESTION */
+
+.question {
+  margin-top: 65px;
+  padding: 25px 15px;
+  border-top: 1px solid #9c805c;
+  border-bottom: 1px solid #9c805c;
+}
+
+.question h2 {
+  font-size: clamp(23px, 6vw, 34px);
+  line-height: 1.4;
+  margin: 12px 0 25px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 24px;
+  margin: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover { transform: scale(1.05); }
+
+.yes {
+  background: linear-gradient(135deg, #ead6a9, #b99a68);
+  color: #21191b;
+}
+
+.think {
+  background: transparent;
+  border: 1px solid #bba88d;
+  color: #eee3d2;
+}
+
+.result {
+  display: none;
+  margin: 30px auto;
+  padding: 25px 15px;
+  border: 1px solid #9c805c;
+  border-radius: 15px;
+  background: #171219;
+  animation: appear .7s ease;
+}
+
+.result h2 { margin-top: 5px; }
+
+.result p { line-height: 1.8; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  z-index: 10;
+  pointer-events: none;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  color: #aa9b8d;
+  font-size: 13px;
+  margin-top: 55px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main>
+
+  <p class="subtitle">A NEW CHAPTER BEGINS</p>
+  <h1>2027</h1>
+  <p class="subtitle">HAPPY NEW YEAR ❤️</p>
+
+  <div class="countdown" id="countdown">
+    Counting down to our new year...
+  </div>
+
+  <h2>💌 A little letter for you</h2>
+  <p class="section-text">There's something I want you to read...</p>
+
+  <div class="envelope-area">
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="letter">
+        thank u for being my proton for this year , ure my one , my man ou kol shy f hyety raby me yehremnich menk ou me yehremnych mn lfarha maak , nhebk barshaa ou klmt nhebk shwaya alik aslnnn ou mdemni endy ensen kifek dima yheb yfarhnybch tb9a dima fi ayounyy y ayounyy . Inshallah kol aam ou entt anjaah ou as3ad ensen f denyaa❤️❤️❤️
+      </div>
+    </div>
+    <p class="open-hint">Tap the envelope to open it ✨</p>
+  </div>
+
+  <h2>🎞️ Little memories</h2>
+  <p class="section-text">Four little moments, a thousand memories.</p>
+
+  <div class="gallery">
+
+    <div class="polaroid">
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+      <img src="memory1.jpg" alt="Memory 1">
+      <p>Memory no. 1 ❤️</p>
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+      <img src="memory2.jpg" alt="Memory 2">
+      <p>Memory no. 2 ✨</p>
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+      <img src="memory3.jpg" alt="Memory 3">
+      <p>Memory no. 3 🤍</p>
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+      <img src="memory4.jpg" alt="Memory 4">
+      <p>Memory no. 4 🥹</p>
+      <div class="film-holes">▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪</div>
+    </div>
+
+  </div>
+
+  <div class="question">
+    <p class="subtitle">ONE LAST QUESTION...</p>
+    <h2>Will u be my proton for the 2nd year? ❤️</h2>
+
+    <button class="yes" onclick="sayYes()">YES ❤️</button>
+    <button class="think" onclick="sayThink()">N5AMEM SHWAYA 🤨</button>
+  </div>
+
+  <div class="result" id="yesResult">
+    <h2>YAAAAAY! ❤️🥹</h2>
+    <p>
+      I knew you'd choose us! 😂❤️<br>
+      Here's to our second year together.<br>
+      More memories, more laughs, and more happiness! ✨
+    </p>
+  </div>
+
+  <div class="result" id="thinkResult">
+    <h2>NO NO NOOO! 😭😂</h2>
+    <p>
+      Enti win bech temchi? 😂<br>
+      Ma3neha enti mine, w ena mine... win bech تهرب مني؟ 😭❤️<br>
+      I'm asking for another year, not a lifetime contract 😂
+    </p>
+
+    <button class="yes" onclick="sayYes()">OKAY OKAY, I'M IN ❤️</button>
+    <button class="think" onclick="sayThinkAgain()">LET ME THINK AGAIN 🤨</button>
+  </div>
+
+  <footer>Made with love, just for our little story. ❤️</footer>
+
+</main>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.toggle("open");
+}
+
+function updateCountdown() {
+  const target = new Date("2027-01-01T00:00:00+01:00").getTime();
+  const distance = target - Date.now();
+  const box = document.getElementById("countdown");
+
+  if (distance <= 0) {
+    box.innerHTML = "HAPPY NEW YEAR 2027! ❤️✨";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
+
+  box.innerHTML =
+    days + " days · " + hours + " hours · " +
+    minutes + " minutes · " + seconds + " seconds";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function hideResults() {
+  document.getElementById("yesResult").style.display = "none";
+  document.getElementById("thinkResult").style.display = "none";
+}
+
+function sayYes() {
+  hideResults();
+  document.getElementById("yesResult").style.display = "block";
+  makeHearts();
+  document.getElementById("yesResult").scrollIntoView({
+    behavior: "smooth", block: "center"
+  });
+}
+
+function sayThink() {
+  hideResults();
+  document.getElementById("thinkResult").style.display = "block";
+  document.getElementById("thinkResult").scrollIntoView({
+    behavior: "smooth", block: "center"
+  });
+}
+
+function sayThinkAgain() {
+  document.getElementById("thinkResult").style.display = "none";
+  document.querySelector(".question").scrollIntoView({
+    behavior: "smooth", block: "center"
+  });
+}
+
+function makeHearts() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💗", "✨", "💕"][Math.floor(Math.random() * 4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
+
