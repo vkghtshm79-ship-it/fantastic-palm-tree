@@ -10,25 +10,8 @@
 * {
   box-sizing: border-box;
 }
-<div id="music-player">
-  <iframe
-    src="https://www.youtube.com/embed/fGFB29lQ-Vs?autoplay=1&loop=1&playlist=fGFB29lQ-Vs"
-    allow="autoplay; encrypted-media"
-    title="Our song">
-  </iframe>
-</div>
 
-<style>
-#music-player iframe {
-  position: fixed;
-  width: 200px;
-  height: 200px;
-  opacity: 0.01;
-  pointer-events: none;
-  bottom: 0;
-  right: 0;
-} 
-  body {
+body {
   margin: 0;
   min-height: 100vh;
   font-family: Georgia, serif;
@@ -183,17 +166,9 @@ h2 {
 
 /* CINEMATIC FILM GALLERY */
 
-<img src="IMG_1460.jpeg" alt="Memory 1">
-
-<img src="IMG_2547_Original.jpeg" alt="Memory 2">
-
-<img src="IMG_4173.jpeg" alt="Memory 3">
-
-<img src="IMG_4183.jpeg" alt="Memory 4">
-
 .gallery {
   display: flex;
-  gap: 18px;
+  gap: 14px;
   overflow-x: auto;
   padding: 20px 10px;
   margin: 25px -5px;
@@ -333,21 +308,32 @@ footer {
   font-size: 13px;
   margin-top: 55px;
 }
-.gallery {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 15px 5px;
-  scroll-snap-type: x mandatory;
+
+/* MUSIC */
+
+.music-button {
+  background: transparent;
+  border: 1px solid #bba88d;
+  color: #eee3d2;
+  font-family: Georgia, serif;
+  margin: 15px auto;
 }
 
-.gallery img {
-  flex: 0 0 75%;
-  width: 75%;
-  height: 230px;
-  object-fit: cover;
-  border-radius: 12px;
-  scroll-snap-align: center;
+#music-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: .01;
+  pointer-events: none;
+  bottom: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+#music-player iframe {
+  width: 1px;
+  height: 1px;
+  border: 0;
 }
 </style>
 </head>
@@ -467,7 +453,6 @@ footer {
     <p>
       winn mechy khouyaa winn?<br>
       l minee toi me endk win🥲<br>
-    
     </p>
 
     <button class="yes" onclick="sayYes()">
@@ -480,11 +465,24 @@ footer {
 
   </div>
 
+  <button class="music-button" onclick="playSong()">
+    🎵 Play our song
+  </button>
+
   <footer>
     Made with love, just for our little story. ❤️
   </footer>
 
 </main>
+
+<div id="music-player">
+  <iframe
+    id="song"
+    src="https://www.youtube.com/embed/fGFB29lQ-Vs?autoplay=1&loop=1&playlist=fGFB29lQ-Vs&playsinline=1"
+    allow="autoplay; encrypted-media"
+    title="Our song">
+  </iframe>
+</div>
 
 <script>
 
@@ -591,25 +589,13 @@ function makeHearts() {
 
 }
 
-</script>
-<div id="music-player">
-  <iframe
-    src="https://www.youtube.com/embed/fGFB29lQ-Vs?autoplay=1&loop=1&playlist=fGFB29lQ-Vs"
-    allow="autoplay; encrypted-media"
-    title="Our song">
-  </iframe>
-</div>
-
-<style>
-#music-player iframe {
-  position: fixed;
-  width: 200px;
-  height: 200px;
-  opacity: 0.01;
-  pointer-events: none;
-  bottom: 0;
-  right: 0;
+function playSong() {
+  const player = document.getElementById("song");
+  player.src =
+    "https://www.youtube.com/embed/fGFB29lQ-Vs?autoplay=1&loop=1&playlist=fGFB29lQ-Vs&playsinline=1";
 }
-</style>
+
+</script>
+
 </body>
 </html>
